@@ -43,7 +43,7 @@ This isn't a setup to copy. Like a good cookie recipe, you'll probably want more
 
 - Geoffrey Litt, in [an essay he wrote with colleagues at Ink & Switch](https://www.inkandswitch.com/essay/malleable-software/), calls this malleable software: tools you reshape to fit you. The recipe is the malleable part: I built mine by talking, and you'll change yours the same way.
 - Josef Pieper's [*Leisure: The Basis of Culture*](https://en.wikipedia.org/wiki/Josef_Pieper) has been a big inspiration for me. I learned about it from [David Levy](https://ischool.uw.edu/people/faculty/profile/dmlevy)'s Google talk [“No Time to Think”](https://www.youtube.com/watch?v=KHGcvj3JiGA). He's at the University of Washington, in a program next to the one I was in, and we've talked.
-- Old ideas like this deserve a second life in the agent era. Call them sleeping beauties: the phrase didn't start with David Byrne, but his new book, [*Sleeping Beauties: Why Good Ideas Go Dormant and How They Wake Up*](https://www.penguinrandomhouse.com/books/734208/sleeping-beauties-by-david-byrne/), popularized it and goes deep on the topic.
+- Scientist [Anthony van Raan](https://link.springer.com/article/10.1023/B:SCIE.0000018543.82441.f1) called ideas like this “sleeping beauties”: ignored for years, then suddenly woken up. David Byrne’s new book, [*Sleeping Beauties: Why Good Ideas Go Dormant and How They Wake Up*](https://www.penguinrandomhouse.com/books/734208/sleeping-beauties-by-david-byrne/), takes the idea further. Old ideas like this deserve a second life in the agent era.
 
 ## License
 
