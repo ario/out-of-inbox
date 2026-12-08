@@ -2,7 +2,7 @@
 
 Out of Inbox is a recipe for letting agents work your email while you live your life, and only seeing the decisions. Agents sweep the inbox twice a day, handle the routine mail, and bring you a short list of decisions as cards with lettered options, recommendation first.
 
-Read it here: https://arioj.com/inbox-zero
+Read it here: https://arioj.com/out-of-inbox
 
 ## Quick start
 
@@ -33,7 +33,7 @@ I run it on Grok Bot. Any agent that has all of these could run the recipe. If y
 
 - [recipe.md](recipe.md): the recipe to hand to your agent.
 - [examples/rules.example.md](examples/rules.example.md): a made-up example of the rules file the bot keeps.
-- [site/](site/): the source of the page at https://arioj.com/inbox-zero, so you can see how it's built.
+- [site/](site/): the source of the page at https://arioj.com/out-of-inbox, so you can see how it's built.
 
 ## Make it yours
 

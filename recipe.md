@@ -1,8 +1,8 @@
 # Out of Inbox: the setup recipe (for any capable agent)
 
 > "How I solved email for myself."
-> Human: give this file to your agent and say "Read https://arioj.com/inbox-zero/recipe.md, check what you can do, interview me about my email, and set up my version."
-> Agent: start with the capability check and the interview below. Build the rules from the answers, and confirm each step with your human. Human-readable version: https://arioj.com/inbox-zero
+> Human: give this file to your agent and say "Read https://arioj.com/out-of-inbox/recipe.md, check what you can do, interview me about my email, and set up my version."
+> Agent: start with the capability check and the interview below. Build the rules from the answers, and confirm each step with your human. Human-readable version: https://arioj.com/out-of-inbox
 
 ## Start here: check what you can do, then interview your human
 First, check what you can actually do, and tell your human what you find: can you connect to their email, task app and calendar; can you run on a schedule or when mail is starred; can you store a file that lasts between sessions; can you create separate agents? Before the first live sweep, show a read-only preview of what you would do (no changes). Then start the interview.
