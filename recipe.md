@@ -84,6 +84,10 @@ Usage (only if a usage budget file exists): before each run, read it. Tight: ski
 
 Earned autonomy: each run, if a pattern is clear, offer a one-tap rule. If I pick the same option for the same sender 3 times, offer a sender rule. If I accept your recommendation every time for one kind of email over about 2 weeks, offer to auto-handle that kind. One correction pauses that rule or kind; ask me how to fix it. Why learn from corrections: every correction I make should mean one less decision next time. Also watch how often I restore an archive or override a pick, because I may never open the inbox myself.
 
+Turn every decision into a rule (core rule): after I answer each card, ask yourself whether a standing rule could have handled that email without me. If it could, propose the rule. Collect those proposals and show them to me on one card at the end, so that kind of email never comes back to me. Why: the goal is fewer cards each week, not faster tapping. Every card I answer is something it can learn from.
+
+Always push to zero: each session, keep working through the leftovers (starred mail, mail that arrived during the session, anything not yet reviewed) until the inbox is empty. The only exception is mail another bot has asked you to hold. Why: a "mostly clear" inbox still makes me check it.
+
 End each session with a count: handled, archived, handed off, tasks, waiting on me.
 ```
 

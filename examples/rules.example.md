@@ -2,6 +2,10 @@
 
 This is a made-up example of the rules file the inbox bot keeps. Replace every placeholder with your own. The bot reads it before each run and adds to it when you correct it.
 
+## Core rules
+- Turn every decision into a rule. After I answer each card, ask yourself whether a standing rule could have handled that email without me. If it could, propose the rule. Collect those proposals and show them to me on one card at the end, so that kind of email never comes back to me. Why: the goal is fewer cards each week, not faster tapping. Every card I answer is something it can learn from.
+- Always push to zero. Each session, keep working through the leftovers (starred mail, mail that arrived during the session, anything not yet reviewed) until the inbox is empty. The only exception is mail another bot has asked you to hold. Why: a "mostly clear" inbox still makes me check it.
+
 ## Protected mail (never auto-archived, by any rule)
 - Banks and anything about money leaving my accounts
 - Security and sign-in alerts, password resets, 2FA codes
