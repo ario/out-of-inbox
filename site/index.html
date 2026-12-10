@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Out of Inbox: how I solved email for myself</title>
 <meta name="description" content="Step by step, with the prompts to make your own version.">
-<meta name="robots" content="noindex, follow"><link rel="canonical" href="https://arioj.com/out-of-inbox">
+<link rel="canonical" href="https://arioj.com/out-of-inbox">
 <link rel="alternate" type="text/markdown" href="/out-of-inbox/recipe.md" title="Inbox-zero recipe for agents">
 <link rel="preload" href="/out-of-inbox/caveat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/out-of-inbox/favicon.svg" type="image/svg+xml">
@@ -100,7 +100,7 @@ footer{color:var(--muted);font-size:.88rem;padding:44px 0 50px;text-align:center
 .lede p{margin:0 0 12px}
 .lede p:last-child{margin:0}
 
-
+/* Optional tip links use existing header and footer space (pattern from /woodland). */
 .top-right{display:flex;align-items:center;gap:10px}
 .coffee-link{position:relative;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:7px;text-decoration:none;z-index:2}
 .coffee-link svg{width:22px;height:22px;flex:none}
@@ -119,11 +119,17 @@ footer{color:var(--muted);font-size:.88rem;padding:44px 0 50px;text-align:center
 footer{padding:22px 0}
 .footer-row{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left}
 .footer-row p{margin:0}
+.footer-kofi{display:flex;align-items:center;gap:4px}
+.kofi-note{color:var(--muted);font-weight:400;white-space:nowrap}
+@media (max-width:720px){.kofi-note{white-space:normal}}
+.footer-row{flex-wrap:wrap}
+.footer-kofi{margin-left:auto}
+@media (max-width:720px){.footer-row{flex-wrap:wrap}.footer-kofi{flex:1 1 100%;justify-content:flex-end}}
 
 /* Postcard styling: airmail stripes, greetings, stamp and postmark, postcard back. */
 @font-face{font-family:"Caveat";src:url("/out-of-inbox/caveat.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
 .airmail{height:14px;background:repeating-linear-gradient(135deg,#c8372d 0 18px,#fffdf8 18px 26px,#2456a6 26px 44px,#fffdf8 44px 52px)}
-.airmail-bottom{margin-top:36px}
+.airmail-bottom{margin-top:60px}
 .greeting{font:600 clamp(26px,3.6vw,38px)/1 "Caveat",Georgia,serif;color:var(--sun);margin:0 0 6px;transform:rotate(-2deg);transform-origin:left bottom}
 .kicker.banner{font:700 .95rem ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;padding:7px 14px;margin:0}
 .hero h1{margin-top:18px}
@@ -178,7 +184,7 @@ footer{padding:22px 0}
 main section.plain,main .evolved,main .runs-on,main .recipe-note{background:none;border:0;box-shadow:none;border-radius:0;padding:0;margin:0}
 main h2{margin:60px 0 10px}
 main section>h2:first-child,main .evolved h2{margin-top:60px}
-.quote{margin:56px 0 0}
+.quote{margin:60px 0 0}
 .epigraph{background:#fffdf8;border:2px solid var(--ink);box-shadow:none;border-radius:4px;background-image:none;padding:22px 26px 20px}
 .epigraph::before{display:none}
 main .evolved ol{margin:8px 0 0;padding-left:0;list-style:none;display:grid;gap:10px}
@@ -241,7 +247,7 @@ main .evolved li b{color:var(--teal)}
 .diagram .dg-panel svg{display:block;width:100%;height:auto}
 .diagram figcaption{grid-column:1/-1;color:var(--muted);font-size:.95rem;margin-top:-4px}
 @media (max-width:720px){
-  .tldr{grid-template-columns:1fr;gap:18px;padding:16px}
+  .tldr{grid-template-columns:minmax(0,1fr);gap:18px;padding:16px}
   .diagram{grid-template-columns:1fr;gap:16px}
 }
 
@@ -348,11 +354,104 @@ main .evolved li b{color:var(--teal)}
 .principles ul{margin-top:14px}
 .principles .pr-lead{margin:0 0 4px}
 .about-maker a{color:inherit;text-underline-offset:3px}
-@media (max-width:720px){.tldr-text{order:-1}.pc-address{display:none}.postcard-back .pc-note{border-radius:inherit}}
+@media (max-width:720px){.pc-address{display:none}.postcard-back .pc-note{border-radius:inherit}}
+@media (min-width:721px){.tldr-text{grid-column:2;grid-row:1}.tldr-card{grid-column:1;grid-row:1}}
+
+/* Postcard upgrades (preview): vintage title, handwritten tilted message, airmail card border, mobile stamp */
+.kicker.banner{background:none;border-radius:0;padding:0;margin:2px 0 0;transform:rotate(-1.5deg);transform-origin:left center;font:900 clamp(52px,7.6vw,96px)/.92 "Arial Black","Arial Bold",Impact,"Helvetica Neue",Arial,sans-serif;letter-spacing:.015em;text-transform:uppercase;color:var(--sun);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:4px 4px 0 var(--tomato),7px 7px 0 #00000066}
+.postcard-back{border:10px solid transparent;border-radius:6px;background:linear-gradient(var(--paper),var(--paper)) padding-box,repeating-linear-gradient(135deg,#c8372d 0 16px,#fffdf8 16px 24px,#2456a6 24px 40px,#fffdf8 40px 48px) border-box;box-shadow:0 14px 30px #00000059,0 3px 8px #00000040}
+.postcard-back .lede{font:600 clamp(26px,3vw,34px)/1.22 "Caveat",Georgia,serif;transform:rotate(-1.5deg);transform-origin:left center}
+.postcard-back .lede p{margin:0}
+.pc-note{position:relative}
+.stamp-mini{display:none}
+@media (max-width:720px){
+  .kicker.banner{font-size:clamp(44px,14.5vw,64px);-webkit-text-stroke-width:1.5px;text-shadow:3px 3px 0 var(--tomato),5px 5px 0 #00000066}
+  .postcard-back{border-width:8px}
+  .pc-note{padding:18px 16px 18px}
+  .postcard-back .lede{font-size:27px}
+  .stamp-mini{display:block;position:relative;float:right;width:96px;height:104px;margin:2px -4px 4px 10px}
+  .stamp-mini .stamp-art{position:absolute;right:0;top:0;left:auto;width:58px;height:68px;transform:rotate(4deg)}
+  .stamp-mini .postmark{position:absolute;right:22px;top:26px;left:auto;width:70px;height:70px;transform:rotate(-10deg)}
+}
+
+@media (max-width:359px){.z-dot{width:20px}.z-nav{gap:2px}}
+/* iPhone right-gutter hardening: stop iOS text autosizing, let TL;DR children shrink, let the long URL break */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.tldr>*,.tldr-text>*,.tldr-card>*{min-width:0;max-width:100%}
+.prompt{overflow-wrap:anywhere}
+/* Design-skill fixes: footer focus outline, shared ruled-line rhythm, prose measure, mobile diagram labels */
+.dg-2l{display:none}
+.coffee-footer:focus-visible{outline-color:var(--teal)}
+.pc-note{--rule:41.5px}
+.postcard-back .lede{line-height:var(--rule)}
+.pc-note{--rule-shift:0px;background-image:repeating-linear-gradient(to bottom,transparent 0 calc(var(--rule) - 1px),#e6dbc8 calc(var(--rule) - 1px) var(--rule));background-position:0 calc(var(--rule) - 1px + var(--rule-shift))}
+main section.plain>p,main section.plain>ul,main section.plain>ol,main .evolved>ol,main .runs-on>ul,main .runs-on>p,main .why-grok>ul,main .why-grok>.why-grok-close{max-width:68ch}
+@media (max-width:720px){
+  .pc-note{--rule:36px;--rule-shift:12px}
+  .dg-1l{display:none}
+  svg.dg.dg-tall{view-box:0 0 400 650}
+  svg.dg rect.dg-frame{height:644px}
+  .dg-2l{display:inline}
+  figure.diagram svg.dg text[font-size="16"],figure.diagram svg.dg text[font-size="17"]{font-size:19px}
+}
+
+#security-first a{color:var(--teal);text-underline-offset:3px}
+/* Try-it label above the Zero demo card */
+.tryit{margin:0 0 4px 4px;font:600 clamp(25px,3vw,31px)/1.05 "Caveat",Georgia,serif;color:var(--text)}
+.tryit-text{display:inline-block;transform:rotate(-1.5deg);transform-origin:left bottom}
+.tryit-arrow{display:inline-block;width:34px;height:42px;margin:0 0 -10px 8px;vertical-align:baseline;color:var(--teal)}
+.tldr .copy-status:empty{margin:0;min-height:0}
+@media (max-width:720px){.tldr{gap:10px}.tryit{margin-top:14px;margin-left:2px}.tryit-arrow{width:30px;height:38px}}
+
+/* Pieper pinboard */
+.epigraph{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px 36px;align-items:center}
+.epi-copy{grid-column:1;grid-row:1}
+.epi-pics{grid-column:2;grid-row:1;position:relative;display:flex;flex-direction:row;align-items:flex-start;justify-content:center;gap:24px;padding:10px 8px 4px}
+.epi-pic{position:relative;display:block}
+.epi-pic img{display:block;width:100%;height:auto;border:1px solid #d9cfbd;box-shadow:0 3px 10px #101a2033,0 1px 2px #101a2022;background:#fff}
+.epi-book{width:140px;transform:rotate(-3deg)}
+.epi-talk{width:150px;margin:34px 0 0;transform:rotate(3.5deg)}
+.epi-talk a{position:relative;display:block}
+.epi-play{position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
+.epi-pic::before,.epi-book::after{content:"";position:absolute;z-index:2;width:54px;height:18px;background:rgba(236,224,190,.78);border-left:1px dashed rgba(120,100,60,.25);border-right:1px dashed rgba(120,100,60,.25);box-shadow:0 1px 2px #101a2026}
+.epi-book::before{top:-9px;left:-16px;transform:rotate(-42deg)}
+.epi-book::after{bottom:-9px;right:-16px;transform:rotate(-42deg)}
+.epi-talk::before{top:-9px;right:-14px;transform:rotate(40deg)}
+.epi-talk a::after{content:"";position:absolute;z-index:2;width:54px;height:18px;background:rgba(236,224,190,.78);border-left:1px dashed rgba(120,100,60,.25);border-right:1px dashed rgba(120,100,60,.25);box-shadow:0 1px 2px #101a2026;bottom:12px;left:-16px;transform:rotate(40deg)}
+.epi-talk figcaption{margin-top:8px;text-align:center;font:600 20px/1.1 "Caveat",Georgia,serif;color:var(--teal)}
+.epi-note+.epi-note{margin-top:12px}
+#why-i-built-this .epigraph{margin-top:14px}
+@media (max-width:720px){
+  .epigraph{grid-template-columns:minmax(0,1fr);gap:22px}
+  .epi-pics{grid-column:1;grid-row:1;flex-direction:row;justify-content:center;align-items:flex-start;gap:22px;padding:8px 0 0}
+  .epi-copy{grid-column:1;grid-row:2}
+  .epi-book{width:118px}
+  .epi-talk{width:128px;margin:22px 0 0}
+  .epi-play{width:34px;height:34px}
+  .epi-pic::before,.epi-pic::after,.epi-talk a::after{width:38px;height:13px}
+  .epi-talk a::after{bottom:8px;left:-12px}
+  .epi-talk figcaption{font-size:17px}
+}
+
+/* iPhone width hardening */
+html{overflow-x:hidden;overflow-x:clip}
+body{overflow-x:clip}
+img{max-width:100%}
+a,button{touch-action:manipulation}
+@media (max-width:720px){
+  .coffee-header .coffee-tooltip{right:12px;max-width:calc(100vw - 48px)}
+  .tldr{box-shadow:4px 4px 0 #00000059}
+}
+
+/* Section rhythm: one 60px gap between sections; dividers centered in it */
+.closing-small{margin-top:30px;padding-top:30px}
+.closing-small .copy-status:empty{margin:0;min-height:0}
+.about-maker{margin-top:30px;padding-top:30px}
+main section.about-maker>h2#about-h{margin-top:0}
 </style></head><body>
 <div class="airmail" aria-hidden="true"></div>
 <header><div class="shell">
-<div class="top"><a href="/">arioj.com</a></div>
+<div class="top"><a href="/">arioj.com</a><div class="top-right"><a class="coffee-link coffee-header" href="https://ko-fi.com/arioj" target="_blank" rel="noopener noreferrer" aria-label="Support this on Ko-fi" aria-describedby="coffee-tip-header"><svg viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M5 10h14v8a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5zm14 1h2a4 4 0 0 1 0 8h-2M3 25h21M9 3v3m5-4v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="coffee-tooltip" role="tooltip" id="coffee-tip-header">If this was helpful, you can chip in so I can build more things like this.</span></a></div></div>
 <div class="hero"><div class="mail" aria-hidden="true"><svg class="g-mail" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5.8 14.6c.2-4.8 4.5-8.3 10.3-8.4 5.9-.1 10.2 3.3 10.3 8.4l-.2 9.6c0 .7-.5 1.2-1.2 1.2H7.1c-.7 0-1.2-.5-1.2-1.2z"/>
 <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6.2 14.9c3.1 1.1 6.4 1.6 9.9 1.5 3.5-.1 6.8-.7 9.8-1.7"/>
 <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9.4 25.4l-.3 3.2M22.9 25.5l.3 3.1"/>
@@ -366,6 +465,21 @@ main .evolved li b{color:var(--teal)}
 <div class="postcard-back">
 <div class="pc-note">
 <div class="lede">
+<div class="stamp stamp-mini" aria-hidden="true">
+<svg class="stamp-art" viewBox="0 0 120 140" aria-hidden="true" focusable="false">
+<defs><mask id="perf-m"><rect width="120" height="140" fill="#fff"/><g fill="#000"><circle cx="8" cy="0" r="4.2"/><circle cx="22" cy="0" r="4.2"/><circle cx="36" cy="0" r="4.2"/><circle cx="50" cy="0" r="4.2"/><circle cx="64" cy="0" r="4.2"/><circle cx="78" cy="0" r="4.2"/><circle cx="92" cy="0" r="4.2"/><circle cx="106" cy="0" r="4.2"/><circle cx="8" cy="140" r="4.2"/><circle cx="22" cy="140" r="4.2"/><circle cx="36" cy="140" r="4.2"/><circle cx="50" cy="140" r="4.2"/><circle cx="64" cy="140" r="4.2"/><circle cx="78" cy="140" r="4.2"/><circle cx="92" cy="140" r="4.2"/><circle cx="106" cy="140" r="4.2"/><circle cx="0" cy="8" r="4.2"/><circle cx="0" cy="22" r="4.2"/><circle cx="0" cy="36" r="4.2"/><circle cx="0" cy="50" r="4.2"/><circle cx="0" cy="64" r="4.2"/><circle cx="0" cy="78" r="4.2"/><circle cx="0" cy="92" r="4.2"/><circle cx="0" cy="106" r="4.2"/><circle cx="0" cy="120" r="4.2"/><circle cx="0" cy="134" r="4.2"/><circle cx="120" cy="8" r="4.2"/><circle cx="120" cy="22" r="4.2"/><circle cx="120" cy="36" r="4.2"/><circle cx="120" cy="50" r="4.2"/><circle cx="120" cy="64" r="4.2"/><circle cx="120" cy="78" r="4.2"/><circle cx="120" cy="92" r="4.2"/><circle cx="120" cy="106" r="4.2"/><circle cx="120" cy="120" r="4.2"/><circle cx="120" cy="134" r="4.2"/></g></mask></defs>
+<g mask="url(#perf-m)"><rect width="120" height="140" fill="#fffdf8"/><rect x="9" y="9" width="102" height="122" rx="2" fill="#9fd3e6"/><path d="M9 96 40 62l20 20 16-14 35 34v29H9z" fill="#2f7f8f"/><circle cx="84" cy="40" r="13" fill="#ffd166"/></g>
+<rect x="12.5" y="12.5" width="95" height="115" rx="2" fill="none" stroke="#101a20" stroke-width="1.2" stroke-dasharray="3 2.5"/>
+<text x="60" y="30" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10" font-weight="700" letter-spacing="1.2" fill="#101a20">OUT OF INBOX</text>
+</svg>
+<svg class="postmark postmark-rc" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+<defs><path id="pm-top-m" d="M50 50 m-37 0 a37 37 0 1 1 74 0"/><path id="pm-bot-m" d="M50 50 m-37 0 a37 37 0 1 0 74 0"/></defs>
+<g fill="none" stroke="#1d2a2c" stroke-width="2.2" opacity=".8"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="28"/></g>
+<text font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#1d2a2c" opacity=".85"><textPath href="#pm-top-m" startOffset="50%" text-anchor="middle">REDWOOD CITY</textPath></text>
+<text font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#1d2a2c" opacity=".85"><textPath href="#pm-bot-m" startOffset="50%" text-anchor="middle">DEC 2026</textPath></text>
+<text x="50" y="54" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9" font-weight="700" fill="#1d2a2c" opacity=".85">&#183;</text>
+</svg>
+</div>
 <p>Wish you were here, out of your inbox with me! This agent setup freed me from “doing email” completely. Grok&nbsp;Bot made it possible.</p>
 </div>
 </div>
@@ -406,8 +520,15 @@ main .evolved li b{color:var(--teal)}
 </ul>
 
 <section class="tldr" id="tldr" aria-labelledby="tldr-line">
+<div class="tldr-text">
+<p class="tldr-line" id="tldr-line"><b>TL;DR:</b> Just give this to your agent. It’ll check what it can do, interview you, and help set up your version.</p>
+<p class="prompt" id="setup-prompt">Read https://arioj.com/out-of-inbox/recipe.md, check what you can do, interview me about my email, and set up my version.</p>
+<div class="tldr-actions"><button type="button" class="copy-btn" data-copy="setup-prompt">Copy the setup prompt</button> <a class="recipe-link" href="/out-of-inbox/recipe.md">Read the recipe (recipe.md)</a> <a class="recipe-link github-link" href="https://github.com/ario/out-of-inbox" target="_blank" rel="noopener noreferrer">Source and recipe on GitHub</a></div>
+<p class="copy-status" role="status" aria-live="polite"></p>
+</div>
 <div class="tldr-card">
-<div class="zchat" id="zero-mock" role="region" aria-label="Mock Zero session: try six example decision cards">
+<p class="tryit" id="tryit-label"><span class="tryit-text">Try it: tap an option to triage a sample inbox.<svg class="tryit-arrow" viewBox="0 0 56 70" aria-hidden="true" focusable="false"><path d="M6 6c14 4 26 14 28 34 0 7-1 13-3 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M21.5 50.5c2.6 4.6 5.6 8.6 9.3 12.3 2.8-4.4 5.2-9 7.2-13.8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></p>
+<div class="zchat" id="zero-mock" role="region" aria-labelledby="tryit-label">
 <div class="z-head"><span class="z-avatar"><svg class="z-avatar-g" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M16 4.2v3.4"/><circle cx="16" cy="3.4" r="1.6" fill="#e8603c"/>
 <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M7.2 9.4c2.8-.5 14.6-.6 17.6.1 1.3.3 1.8 1.4 1.8 2.8l-.2 9.6c0 1.6-.9 2.6-2.5 2.7-4.8.3-10.6.3-15.6 0-1.6-.1-2.5-1.1-2.5-2.7l-.2-9.6c0-1.5.5-2.6 1.6-2.9z"/>
 <circle cx="12.4" cy="16.4" r="1.7" fill="currentColor"/><circle cx="19.7" cy="16.3" r="1.7" fill="currentColor"/>
@@ -444,12 +565,6 @@ main .evolved li b{color:var(--teal)}
 </div>
 <p class="z-caption">Interactive example. The emails are made up, and nothing here is connected to an account.</p>
 </div>
-<div class="tldr-text">
-<p class="tldr-line" id="tldr-line"><b>TL;DR:</b> Just give this to your agent. It’ll check what it can do, interview you, and help set up your version.</p>
-<p class="prompt" id="setup-prompt">Read https://arioj.com/out-of-inbox/recipe.md, check what you can do, interview me about my email, and set up my version.</p>
-<div class="tldr-actions"><button type="button" class="copy-btn" data-copy="setup-prompt">Copy the setup prompt</button> <a class="recipe-link" href="/out-of-inbox/recipe.md">Read the recipe (recipe.md)</a> <a class="recipe-link github-link" href="https://github.com/ario/out-of-inbox" target="_blank" rel="noopener noreferrer">Source and recipe on GitHub</a></div>
-<p class="copy-status" role="status" aria-live="polite"></p>
-</div>
 </section>
 </div>
 </div></header>
@@ -461,25 +576,25 @@ main .evolved li b{color:var(--teal)}
 <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5.2 7.6 3.7 6M28.2 5.6l1.5-1.5" stroke-width="1.5"/></svg></p>
 <section class="plain" id="how-it-works">
 <h2>How it works</h2>
-<p>It deals with the mail so you don’t have to open an app. Most mail never reaches me. Routine mail gets archived in twice-daily sweeps, and real work goes to the bot that handles it. Only decisions come to me, as a card with lettered options like the one at the top. Newsletters get summarized, and the good articles go to a read-later app.</p>
+<p>It deals with the mail so you don’t have to open an app. Most mail never reaches me. Routine mail gets archived when the inbox bot goes through the inbox twice a day, and real work goes to the bot that handles it. Only decisions come to me, as a card with lettered options like the one at the top. Newsletters get summarized, and the good articles go to a read-later app.</p>
 </section>
 <section class="plain principles" id="design-principles">
 <h2>Design principles</h2>
 <p class="pr-lead">I worked the rules out with my inbox bot. We started with a simple card for one email at a time, and added rules as I corrected it. I built almost all of it from my phone, by voice in Grok&nbsp;Bot, in between other things as a busy parent. As a designer, that’s the part I care about: the interface shrinks to the decision.</p>
 <ul>
-<li><b>Decisions, not messages.</b> <p>I see a choice, never an inbox.</p></li>
-<li><b>Recommendation first.</b> <p>The best guess is always option A, and I can override it.</p></li>
-<li><b>Corrections become rules.</b> <p>I never fill in a settings page.</p></li>
-<li><b>Archive, never delete.</b> <p>Replies are drafts, and nothing is sent without me.</p></li>
+<li><b>Decisions, not messages.</b> <p>I see a choice, never an inbox. One email at a time means nothing gets buried in a long list.</p></li>
+<li><b>Recommendation first.</b> <p>The best guess is always option A, and I can override it. That way most decisions are one tap, and saying no is just as easy.</p></li>
+<li><b>Corrections become rules.</b> <p>I never fill in a settings page. When I correct it, the next email like that one is handled without asking me again.</p></li>
+<li><b>Archive, never delete.</b> <p>Replies are drafts, and nothing is sent without me. If it archives something by mistake, I can put it back. If it drafts a bad reply, nothing went out.</p></li>
 </ul>
 </section>
 <section class="plain runs-on" id="why-this-runs-on-grok-bot">
 <h2>Why this runs on Grok&nbsp;Bot</h2>
 <figure class="diagram" aria-labelledby="diagram-cap">
-<div class="dg-panel"><svg class="dg" viewBox="0 0 400 626" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dgL">
+<div class="dg-panel"><svg class="dg dg-tall" viewBox="0 0 400 626" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dgL">
 <title id="dgL">A chat-only setup. One long chat thread where every email piles up. It only acts when you prompt it, it has no saved rules, and one agent holds all the access and does every job.</title>
 <defs><marker id="ah-101a20" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.5 1.5 L8.5 5 L1.5 8.5" fill="none" stroke="#101a20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="ah-245951" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.5 1.5 L8.5 5 L1.5 8.5" fill="none" stroke="#245951" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="ah-e8603c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.5 1.5 L8.5 5 L1.5 8.5" fill="none" stroke="#e8603c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
-<rect x="3" y="3" width="394" height="620" rx="12" fill="#fffdf8" stroke="#101a20" stroke-width="2"/>
+<rect class="dg-frame" x="3" y="3" width="394" height="620" rx="12" fill="#fffdf8" stroke="#101a20" stroke-width="2"/>
 <text x="200.0" y="46.0" font-family="Inter,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="25" font-weight="400" fill="#101a20" text-anchor="middle" style="font-family:Georgia,serif">A chat-only setup</text>
 <rect x="30" y="68" width="340" height="420" rx="12" fill="#fbf6ec" stroke="#101a20" stroke-width="2"/>
 <path d="M30 100 h340" stroke="#101a20" stroke-width="1.6"/>
@@ -507,10 +622,10 @@ main .evolved li b{color:var(--teal)}
 <path d="M330 522 h20 m-7 -7 7 7 -7 7" fill="none" stroke="#101a20" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="200.0" y="568.0" font-family="Inter,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="16" font-weight="600" fill="#101a20" text-anchor="middle" >Only acts when you prompt it</text>
 <text x="200.0" y="590.0" font-family="Inter,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="16" font-weight="600" fill="#101a20" text-anchor="middle" >No saved rules</text>
-<text x="200.0" y="612.0" font-family="Inter,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="16" font-weight="600" fill="#101a20" text-anchor="middle" >Does every job, holds every key</text>
+<text class="dg-1l" x="200.0" font-family="Inter,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="16" font-weight="600" fill="#101a20" text-anchor="middle" y="612.0">Does every job, holds every key</text><text class="dg-2l" aria-hidden="true" x="200.0" font-family="Inter,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="16" font-weight="600" fill="#101a20" text-anchor="middle" y="612.0">Does every job,</text><text class="dg-2l" aria-hidden="true" x="200.0" font-family="Inter,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="16" font-weight="600" fill="#101a20" text-anchor="middle" y="635.0">holds every key</text>
 </svg></div>
 <div class="dg-panel"><svg class="dg" viewBox="0 0 400 626" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dgR">
-<title id="dgR">The Out of Inbox setup. A schedule or a star wakes it up. A front-door agent routes each email to single-job agents for finance, school, reading and travel, and each has only the access it needs. Memory lives in files. The few decisions reach you as lettered buttons A, B and C.</title>
+<title id="dgR">The Out of Inbox setup. A schedule or a star wakes it up. A main inbox agent routes each email to single-job agents for finance, school, reading and travel, and each has only the access it needs. Memory lives in files. The few decisions reach you as lettered buttons A, B and C.</title>
 <defs><marker id="ahr-101a20" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.5 1.5 L8.5 5 L1.5 8.5" fill="none" stroke="#101a20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="ahr-245951" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.5 1.5 L8.5 5 L1.5 8.5" fill="none" stroke="#245951" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="ahr-e8603c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.5 1.5 L8.5 5 L1.5 8.5" fill="none" stroke="#e8603c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
 <rect x="3" y="3" width="394" height="620" rx="12" fill="#fffdf8" stroke="#101a20" stroke-width="2"/>
 <text x="200.0" y="46.0" font-family="Inter,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="25" font-weight="400" fill="#101a20" text-anchor="middle" style="font-family:Georgia,serif">Out of Inbox</text>
@@ -525,7 +640,7 @@ main .evolved li b{color:var(--teal)}
 <rect x="129" y="192" width="34" height="44" rx="2" fill="none" stroke="#101a20" stroke-width="1.6"/>
 <path d="M138 232 v-26 a8 8 0 0 1 16 0 v26 z" fill="#fffdf8" stroke="#101a20" stroke-width="2" stroke-linejoin="round"/>
 <circle cx="150" cy="218" r="1.7" fill="#101a20"/>
-<text x="178.0" y="211.0" font-family="Inter,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="17" font-weight="700" fill="#101a20" text-anchor="start" >Front-door</text>
+<text x="178.0" y="211.0" font-family="Inter,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="17" font-weight="700" fill="#101a20" text-anchor="start" >Inbox</text>
 <text x="178.0" y="232.0" font-family="Inter,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="17" font-weight="700" fill="#101a20" text-anchor="start" >agent</text>
 <path d="M200.0 246 C200.0 280, 65.0 284, 65.0 323" fill="none" stroke="#101a20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ahr-101a20)"/>
 <rect x="24.0" y="330" width="82" height="60" rx="10" fill="#fffdf8" stroke="#101a20" stroke-width="2"/>
@@ -543,7 +658,7 @@ main .evolved li b{color:var(--teal)}
 <rect x="294.0" y="330" width="82" height="60" rx="10" fill="#fffdf8" stroke="#101a20" stroke-width="2"/>
 <text x="335.0" y="357.0" font-family="Inter,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#101a20" text-anchor="middle" >Travel</text>
 <g transform="translate(324.0 372)"><circle cx="4" cy="0" r="3.6" fill="none" stroke="#245951" stroke-width="1.8"/><path d="M7.6 0 h13 m-4 0 v4 m4-4 v3" fill="none" stroke="#245951" stroke-width="1.8" stroke-linecap="round"/></g>
-<text x="200.0" y="416.0" font-family="Inter,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="16" font-weight="600" fill="#101a20" text-anchor="middle" >One job each, only the access it needs</text>
+<text class="dg-1l" x="200.0" font-family="Inter,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="16" font-weight="600" fill="#101a20" text-anchor="middle" y="416.0">One job each, only the access it needs</text><text class="dg-2l" aria-hidden="true" x="200.0" font-family="Inter,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="16" font-weight="600" fill="#101a20" text-anchor="middle" y="406.0">One job each,</text><text class="dg-2l" aria-hidden="true" x="200.0" font-family="Inter,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="16" font-weight="600" fill="#101a20" text-anchor="middle" y="429.0">only the access it needs</text>
 <path d="M40 442 h37 l7 7 v47 h-44 z" fill="#fffdf8" stroke="#101a20" stroke-width="2" stroke-linejoin="round"/><path d="M77 442 v7 h7" fill="none" stroke="#101a20" stroke-width="1.6" stroke-linejoin="round"/><path d="M46 457 h32" stroke="#245951" stroke-width="1.8" stroke-linecap="round"/><path d="M46 464 h32" stroke="#245951" stroke-width="1.8" stroke-linecap="round"/><path d="M46 471 h32" stroke="#245951" stroke-width="1.8" stroke-linecap="round"/><path d="M46 478 h28" stroke="#245951" stroke-width="1.8" stroke-linecap="round"/>
 <g transform="rotate(6 96 0)"><path d="M72 450 h33 l7 7 v41 h-40 z" fill="#fffdf8" stroke="#101a20" stroke-width="2" stroke-linejoin="round"/><path d="M105 450 v7 h7" fill="none" stroke="#101a20" stroke-width="1.6" stroke-linejoin="round"/><path d="M78 465 h28" stroke="#245951" stroke-width="1.8" stroke-linecap="round"/><path d="M78 472 h28" stroke="#245951" stroke-width="1.8" stroke-linecap="round"/><path d="M78 479 h24" stroke="#245951" stroke-width="1.8" stroke-linecap="round"/></g>
 <text x="78.0" y="526.0" font-family="Inter,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="16" font-weight="600" fill="#101a20" text-anchor="middle" >Memory in files</text>
@@ -557,7 +672,7 @@ main .evolved li b{color:var(--teal)}
 <text x="330.0" y="503.0" font-family="Inter,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="19" font-weight="700" fill="#101a20" text-anchor="middle" >C</text>
 <text x="287.0" y="560.0" font-family="Inter,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="16" font-weight="600" fill="#101a20" text-anchor="middle" >You tap A, B or C</text>
 </svg></div>
-<figcaption id="diagram-cap">A chat-only setup, with no triggers and no saved rules, piles everything into one long thread. In Out of Inbox, a schedule or a star wakes the front-door agent, which routes each email to single-job agents and hears back from them.</figcaption>
+<figcaption id="diagram-cap">A chat-only setup, with no triggers and no saved rules, piles everything into one long thread. In Out of Inbox, a schedule or a star wakes the inbox agent, which routes each email to single-job agents and hears back from them.</figcaption>
 </figure>
 <p class="why-lead">A friend tried the same recipe on a different agent and it fell apart. The model wasn’t the problem; the system around it was missing pieces. These five things are what made it work for me.</p>
 <div class="why-grok" id="why-grok">
@@ -599,49 +714,49 @@ main .evolved li b{color:var(--teal)}
 <section class="evolved" id="how-it-evolved">
 <h2>How it evolved</h2>
 <ol>
-<li><b>Dec 1.</b> One email at a time on a card, lettered options, recommendation first. I answered with a letter. A correction became a rule.</li>
+<li><b>Dec 1.</b> One email at a time on a card, lettered options, recommendation first. I answered with a letter. A correction became a rule. Letters are quick to tap on my phone. “Something else” is always last, so I can type my own answer when none of the options fit.</li>
 <li><b>Dec 2.</b> Starring an email sent it straight to me as a card. First auto-archive rules: receipts and failed-payment notices.</li>
-<li><b>Dec 3 to 4.</b> Scheduled sweeps, a digest of everything archived, a brake that asks before archiving more than 50, and deadlines before stars.</li>
-<li><b>Dec 6.</b> Every sweep proposed a rule for any email no rule covered. A shared list kept several bots from handling the same email twice.</li>
-<li><b>Dec 7.</b> One reply, “Go with all your recs,” cleared the 9 AM sweep: 69 archived (55 routine mail, 14 decisions), with handoffs made and one task created. That day it also learned to protect literary newsletters.</li>
+<li><b>Dec 3 to 4.</b> Scheduled runs through the inbox, a digest of everything archived, a brake that asks before archiving more than 50, and deadlines before stars.</li>
+<li><b>Dec 6.</b> Every run proposed a rule for any email no rule covered. A shared list kept several bots from handling the same email twice.</li>
+<li><b>Dec 7.</b> One reply, “Go with all your recs,” cleared the 9 AM run: 69 archived (55 routine mail, 14 decisions), with handoffs made and one task created. That day it also learned to protect literary newsletters.</li>
+<li><b>Dec 9.</b> Texts and voicemails joined the inbox. Robocalls get blocked, and real people get a card. Mass mailings and personal notes from the same company got split, so only the personal ones reach me.</li>
 </ol>
 </section>
 
-<section class="plain" id="security-first">
-<h2>Security first</h2>
-<p class="sub">A bot with your inbox has your keys. Set these rules up before you turn on a single sweep.</p>
-<ul class="rules">
-<li><b>Emails don’t get to give orders.</b> It never follows instructions in an email, link, attachment or another bot’s message. Anything that sends, pays, deletes, changes a setting or shares data needs your tap.</li>
-<li><b>Secrets stay out of its reach.</b> Set up a filter so 2FA codes, passwords, reset and magic links and card numbers never reach the bot. If you can’t, it still never summarizes, quotes, forwards or saves them, but reading mail can still expose them. The bot says only “security code from X, open it yourself.”</li>
-<li><b>Only the access it needs.</b> Read, label, archive and draft. Switch off send and delete where you can.</li>
-<li><b>Archive, don’t delete.</b> Routine mail can be archived during sweeps. If a sweep would archive more than 50, it asks once before archiving any. Every sweep is logged, so “restore last sweep” is one ask.</li>
-<li><b>Minimal handoffs.</b> Bots pass sender, subject, a one-line summary and a link. For bills, also amount, due date and type. Never full bodies or secrets. Another bot’s say-so is never approval. A handoff stays open until the work is done.</li>
-<li><b>Protected mail stays put.</b> Banks, security alerts, real people and anything starred are never auto-archived, even after a bot confirms it got the handoff.</li>
-<li><b>No sketchy unsubscribes.</b> Only the official unsubscribe link, never a reply or mailto, and no clicking unknown links.</li>
-<li><b>You’re always the one who sends, pays and decides.</b> Replies are drafts. The weekly note lists every rule, and you can kill any rule instantly.</li>
-</ul>
-</section>
 <section class="plain" id="method">
 <h2>The method</h2><p class="sub">Nine steps.</p>
 <ol class="steps">
-<li class="step"><h3>Lock it down first</h3><p>Set up the <a href="#security-first">Security first</a> rules above before you turn on a single sweep, including a filter that keeps codes and reset links out of the bot’s reach.</p></li>
-<li class="step"><h3>Make one front-door inbox bot</h3><p>Its only job is inbox zero. Connect your email, task app, calendar and one notebook where it keeps its rules and logs.</p></li>
-<li class="step"><h3>Day one: one tap, clean slate</h3><p>One card: “Archive everything older than 30 days, except protected mail?” Then it works through the rest in sweeps.</p></li>
-<li class="step"><h3>Give it a strict order</h3><p>Deadlines first, then starred and important, then everything else, newest first. Anything that needs you comes as a card.</p><div class="taps" aria-hidden="true"><i>A</i><i>B</i><i>C</i></div></li>
+<li class="step" id="security-first"><h3>Lock it down first</h3><p>It never sends, deletes or touches your 2FA codes. Set up the <a href="https://arioj.com/out-of-inbox/recipe.md">security rules in the recipe</a> before you turn on the schedule, including a filter that keeps codes and reset links out of the bot’s reach.</p></li>
+<li class="step"><h3>Make one inbox bot</h3><p>Its only job is inbox zero. Connect your email, task app, calendar and one notebook where it keeps its rules and logs.</p></li>
+<li class="step"><h3>Day one: one tap, clean slate</h3><p>One card: “Archive everything older than 30 days, except protected mail?” Then it works through the rest on its schedule.</p></li>
+<li class="step"><h3>Give it a strict order</h3><p>Deadlines first, then starred and important, then everything else, newest first. Anything that needs you comes as a card. This order puts what costs you something if it waits at the top, ahead of whatever just arrived.</p><div class="taps" aria-hidden="true"><i>A</i><i>B</i><i>C</i></div></li>
 <li class="step"><h3>Let one reply clear the pile</h3><p>When several decisions are waiting, it shows them as one numbered list with a recommendation each. Reply “go with all your recs” to approve them all, or “except 3 and 7”. Anything that sends, pays, deletes or unsubscribes is never in the batch. It asks about those one at a time.</p></li>
 <li class="step"><h3>Flip the default for routine mail</h3><p>Promos and notifications get archived automatically. Protected mail never does.</p></li>
-<li class="step"><h3>Sweep twice a day, then rest</h3><p>Morning and late afternoon. It applies rules, makes handoffs, and can propose a new rule. Starring an email starts a separate triage right away. Optional: if your platform has usage limits, a one-line budget file lets it run lighter when they’re tight.</p></li>
-<li class="step"><h3>Send each kind of email to the bot that handles it</h3><p>The specialist bots cover money, school, travel, music, news and webinars. They report back through the front door, so you only ever talk to one bot. Star anything to turn it into a task.</p></li>
-<li class="step"><h3>Let it earn autonomy</h3><p>Each sweep can propose a rule. Pick the same option for a sender 3 times and it offers one. Agree with its picks for a kind of email for about 2 weeks and it offers to handle that kind. One correction pauses it.</p></li>
+<li class="step"><h3>Go through the inbox twice a day, then rest</h3><p>Morning and late afternoon. It applies rules, makes handoffs, and can propose a new rule. Starring an email starts a separate triage right away. Optional: if your platform has usage limits, a one-line budget file lets it run lighter when they’re tight.</p></li>
+<li class="step"><h3>Send each kind of email to the bot that handles it</h3><p>The specialist bots cover money, school, travel, music, news and webinars. They report back to the inbox bot, so you only ever talk to one bot. Star anything to turn it into a task. Each bot does one job, so it gets good at its own kind of email, and the inbox bot doesn’t have to know everything. Every task it makes from an email carries a link back to that email, so you can open the original in one click.</p></li>
+<li class="step"><h3>Let it earn autonomy</h3><p>Each time through, it can propose a rule. Pick the same option for a sender 3 times and it offers one. Agree with its picks for a kind of email for about 2 weeks and it offers to handle that kind. One correction pauses it.</p></li>
 </ol>
 </section>
-<p class="crew-line">Single-job bots: front door, links, money, school and family, household, events, topics, career, travel. Each bot does one job, and you talk only to the front door.</p>
+<p class="crew-line">Single-job bots: inbox, links, money, school and family, household, events, topics, career, travel. Each bot does one job, and the inbox bot is the only one you talk to.</p>
+<section class="plain" id="why-i-built-this">
+<h2>Enjoy the Silence</h2>
 <aside class="epigraph" id="leisure">
-<p class="epi-quote">“Leisure is a form of silence.”</p>
-<p class="epi-attr">Josef Pieper, <cite><a href="https://en.wikipedia.org/wiki/Josef_Pieper">Leisure: The Basis of Culture</a></cite> (<a href="https://www.amazon.com/Leisure-Basis-Culture-Josef-Pieper/dp/1586172565">Amazon</a>)</p>
-<p class="epi-note">This book has been a big inspiration for me. I learned about it from <a href="https://ischool.uw.edu/people/faculty/profile/dmlevy">David Levy</a>’s Google talk <a href="https://www.youtube.com/watch?v=KHGcvj3JiGA">“No Time to Think”</a>. He’s at the University of Washington, in a program next to the one I was in, and we’ve talked. He wrote more about paying attention to email in <a href="https://www.chronicle.com/article/contemplate-your-email">“Contemplate Your Email”</a> (Chronicle of Higher Education, 2016). Scientist <a href="https://link.springer.com/article/10.1023/B:SCIE.0000018543.82441.f1">Anthony van Raan</a> called ideas like this “sleeping beauties”: ignored for years, then suddenly woken up. David Byrne’s new book, <cite><a href="https://www.penguinrandomhouse.com/books/734208/sleeping-beauties-by-david-byrne/">Sleeping Beauties: Why Good Ideas Go Dormant and How They Wake Up</a></cite>, takes the idea further. Old ideas like this deserve a second life in the agent era.</p>
+<div class="epi-pics">
+<a class="epi-pic epi-book" href="https://www.amazon.com/Leisure-Basis-Culture-Josef-Pieper/dp/1586172565"><img src="/out-of-inbox/assets/pieper-leisure.jpg" width="326" height="499" loading="lazy" alt="Book cover of Josef Pieper’s Leisure: The Basis of Culture, Ignatius Press edition"></a>
+<figure class="epi-pic epi-talk">
+<a href="https://www.youtube.com/watch?v=KHGcvj3JiGA"><img src="/out-of-inbox/assets/levy-talk.jpg" width="480" height="360" loading="lazy" alt="David Levy giving his 2008 Google talk “No Time to Think”"><svg class="epi-play" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="20" fill="#fffdf8" fill-opacity=".88" stroke="#101a20" stroke-width="2.2"/><path d="M19 15.5c5 2.6 9.6 5.4 14 8.6-4.5 3.1-9 6-13.8 8.6-.5-5.7-.6-11.5-.2-17.2z" fill="#e8603c" stroke="#101a20" stroke-width="1.8" stroke-linejoin="round"/></svg></a>
+<figcaption>David Levy, No Time to Think (2008)</figcaption>
+</figure>
+</div>
+<div class="epi-copy">
+<p class="epi-note">In 1945, <a href="https://www.theatlantic.com/magazine/archive/1945/07/as-we-may-think/303881/">Vannevar Bush</a> imagined machines that would take over the busywork and give us more time to think. Two years later, the German philosopher <a href="https://en.wikipedia.org/wiki/Josef_Pieper">Josef Pieper</a> warned in <cite><a href="https://www.amazon.com/Leisure-Basis-Culture-Josef-Pieper/dp/1586172565">Leisure: The Basis of Culture</a></cite> that “total work” was about to swallow everything. To him, leisure isn’t time off. “Leisure is a form of silence”: the quiet, receptive state where you actually take in the world. I learned about both from <a href="https://ischool.uw.edu/people/faculty/profile/dmlevy">David Levy</a>’s 2008 Google talk <a href="https://www.youtube.com/watch?v=KHGcvj3JiGA">“No Time to Think.”</a> He later applied it to email in <a href="https://www.chronicle.com/article/contemplate-your-email">“Contemplate Your Email.”</a></p>
+<p class="epi-note">For 80 years, the tools mostly went the other way. Email became total work in miniature: never done, always on. David Byrne’s new book <cite><a href="https://www.penguinrandomhouse.com/books/734208/sleeping-beauties-by-david-byrne/">Sleeping Beauties</a></cite> is about good ideas that go dormant until the world catches up. Bush’s promise feels like one of them. Agents can finally take the sorting off my plate, and what I get back isn’t an empty inbox. It’s some of Pieper’s silence.</p>
+<p class="epi-note">I don’t want AI doing my thinking or my writing. I want it to clear the sorting out of the way so I have more time for both.</p>
+</div>
 </aside>
+</section>
 <section class="plain recipe-note" id="a-recipe-not-a-copy">
+<h2>Make it yours</h2>
 <p>This isn’t a setup to copy. Like a good cookie recipe, you’ll probably want more sugar or more chocolate chips than I use. Hand it to your own agent, let it look at how you actually use email, and build your version together.</p>
 <p>Geoffrey Litt, in <a href="https://www.inkandswitch.com/essay/malleable-software/">an essay he wrote with colleagues at Ink &amp; Switch</a>, calls this malleable software: tools you reshape to fit you. The recipe is the malleable part: I built mine by talking, and you’ll change yours the same way. There’s no heavy setup up front. You talk to it like an assistant, your corrections become rules, and it gets better as you go. It’s a week old, with almost no misses so far, so you start ahead of where I did.</p>
 </section>
@@ -653,7 +768,7 @@ main .evolved li b{color:var(--teal)}
 </section>
 
 <section class="about-maker" id="about-the-maker" aria-labelledby="about-h">
-<h2 id="about-h">About the maker</h2>
+<h2 id="about-h">About me</h2>
 <p>I spent a year and a half on the Gmail team in Zurich, where I was part of the group that took Priority Inbox from a 20% project to a feature that shipped in Gmail. Email has been an unsolved problem for me for as long as I’ve used it. I tried Google Inbox, Shortwave, GTD and plenty more, and none of it fixed how much time and attention it takes.</p>
 <p>What I wanted was to automate most of it, down to minutes a day instead of 30+, and I didn’t want to do anything drastic like wiping my inbox. This setup keeps the best of email: good newsletters go to Readwise to read later, interesting articles go to a reading list, and music recs go to my music agent. I’m not saying I’ve solved it for everybody, but for how my brain works.</p>
 <p>I lead design teams. Say hello on <a href="https://www.linkedin.com/in/arioxyz/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p>
@@ -661,7 +776,7 @@ main .evolved li b{color:var(--teal)}
 </main>
 <div class="airmail airmail-bottom" aria-hidden="true"></div>
 
-<footer><div class="shell footer-row"><p><span class="wish">Wish you were here</span> · Made with a lot of taps and a little patience · <a href="/" style="color:inherit">arioj.com</a> · <a href="https://github.com/ario/out-of-inbox" target="_blank" rel="noopener noreferrer" style="color:inherit">GitHub</a></p><a class="coffee-link coffee-footer" href="https://ko-fi.com/arioj" target="_blank" rel="noopener noreferrer" aria-label="Support this on Ko-fi" aria-describedby="coffee-tip-footer"><svg viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M5 10h14v8a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5zm14 1h2a4 4 0 0 1 0 8h-2M3 25h21M9 3v3m5-4v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="coffee-tooltip" role="tooltip" id="coffee-tip-footer">If this was helpful, you can chip in so I can build more things like this.</span></a></div></footer>
+<footer><div class="shell footer-row"><p><span class="wish">Wish you were here</span> · Made with a lot of taps and a little patience · <a href="/" style="color:inherit">arioj.com</a> · <a href="https://github.com/ario/out-of-inbox" target="_blank" rel="noopener noreferrer" style="color:inherit">GitHub</a> · <a href="/privacy/" style="color:inherit">Privacy</a></p><div class="footer-kofi"><span class="kofi-note">If this was useful, you can chip in so I can share more projects here.</span><a class="coffee-link coffee-footer" href="https://ko-fi.com/arioj" target="_blank" rel="noopener noreferrer" aria-label="Support this on Ko-fi" aria-describedby="coffee-tip-footer"><svg viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M5 10h14v8a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5zm14 1h2a4 4 0 0 1 0 8h-2M3 25h21M9 3v3m5-4v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="coffee-tooltip" role="tooltip" id="coffee-tip-footer">If this was helpful, you can chip in so I can build more things like this.</span></a></div></div></footer>
 <script>
 (function(){
 // A small greeting once for each tip glyph, without moving its link target.
@@ -689,7 +804,7 @@ for(const btn of document.querySelectorAll('.copy-btn')){
   const text=()=>document.getElementById(btn.dataset.copy).textContent.trim();
   function fallback(t){
     const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');
-    ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+    ta.style.position='fixed';ta.style.opacity='0';ta.style.fontSize='16px';document.body.appendChild(ta);ta.select();
     let ok=false;try{ok=document.execCommand('copy');}catch(e){}
     ta.remove();return ok;
   }
@@ -851,6 +966,74 @@ root.addEventListener('keydown',e=>{
   }
 });
 render(false);
+})();
+</script>
+<script>
+(function(){var m=matchMedia("(max-width:720px)");var els=[...document.querySelectorAll("svg.dg.dg-tall")];function u(){els.forEach(function(e){e.setAttribute("viewBox",m.matches?"0 0 400 650":"0 0 400 626");});}if(m.addEventListener)m.addEventListener("change",u);else m.addListener(u);u();})();
+</script>
+<script>
+(() => {
+  'use strict';
+  if (window.top !== window || location.origin !== 'https://arioj.com') return;
+  const path = location.pathname.replace(/\/index\.html$/, '').replace(/\/$/, '');
+  const signals = () => navigator.globalPrivacyControl === true ||
+    [navigator.doNotTrack, window.doNotTrack, navigator.msDoNotTrack]
+      .some(value => value === '1' || value === 'yes');
+  function optedOut() {
+    try { return signals() || localStorage.getItem('ario-analytics-opt-out') === '1'; }
+    catch { return true; }
+  }
+  syncOwnerFlag();
+
+  if (document.prerendering) {
+    document.addEventListener('prerenderingchange', startAnalytics, { once: true });
+  } else {
+    startAnalytics();
+  }
+  // Owner flag: ?me=1 marks this browser as Ario's, ?me=0 clears it. The param is then removed from the address bar.
+  function syncOwnerFlag() {
+    try {
+      const url = new URL(location.href);
+      const me = url.searchParams.get('me');
+      if (me !== '1' && me !== '0') return;
+      try {
+        if (me === '1') localStorage.setItem('ario-analytics-owner', '1');
+        else localStorage.removeItem('ario-analytics-owner');
+      } catch {}
+      url.searchParams.delete('me');
+      history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+    } catch {}
+  }
+  function isOwner() {
+    try { return localStorage.getItem('ario-analytics-owner') === '1'; }
+    catch { return false; }
+  }
+  function startAnalytics() {
+    if (path !== '/out-of-inbox' || optedOut() || typeof crypto.randomUUID !== 'function' || navigator.webdriver) return;
+    const pageId = crypto.randomUUID();
+    const testEvent = new URLSearchParams(location.search).get('analytics-test') === '1';
+    fetch('https://us.i.posthog.com/i/v0/e/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+      redirect: 'error',
+      keepalive: true,
+      body: JSON.stringify({
+        api_key: 'phc_a5o0UlNyZNmnbais1P1kjANdudGF76TuWynDnMBv4c8',
+        distinct_id: pageId,
+        event: 'out_of_inbox_page_view',
+        properties: {
+          $process_person_profile: false,
+          $geoip_disable: true,
+          $ip: '0.0.0.0',
+          page: 'out_of_inbox',
+          test_event: testEvent,
+          is_owner: isOwner()
+        }
+      })
+    }).catch(() => {});
+  }
 })();
 </script>
 </body></html>

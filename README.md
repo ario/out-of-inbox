@@ -1,6 +1,6 @@
 # Out of Inbox
 
-Out of Inbox is a recipe for letting agents work your email while you live your life, and only seeing the decisions. Agents sweep the inbox twice a day, handle the routine mail, and bring you a short list of decisions as cards with lettered options, recommendation first.
+Out of Inbox is a recipe for letting agents work your email while you live your life, and only seeing the decisions. Agents go through the inbox twice a day, handle the routine mail, and bring you a short list of decisions as cards with lettered options, recommendation first.
 
 Read it here: https://arioj.com/out-of-inbox
 
@@ -24,7 +24,7 @@ I run it on Grok Bot. Any agent that has all of these could run the recipe. If y
 
 ## A few rules that keep it safe
 
-- Routine mail can be archived during sweeps. If a sweep would archive more than 50 emails, it asks once before archiving any of them.
+- Routine mail can be archived during scheduled runs. If one run would archive more than 50 emails, it asks once before archiving any of them.
 - Protected mail (banks, security alerts, real people and anything starred) is never auto-archived, even after another bot confirms it got the handoff.
 - The usage budget file is optional. No file means normal; a file that hasn't been updated in 24 hours means tight.
 - Nothing is sent, paid or deleted without your yes.
