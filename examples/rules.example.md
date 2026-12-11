@@ -20,6 +20,7 @@ This is a made-up example of the rules file the inbox bot keeps. Replace every p
 - Daily calendar-agenda emails (once I approve that rule)
 - Everyday store receipts (once I approve that rule)
 - Everything from [a service I cancelled] that has no unsubscribe link
+- Notifications from online communities I've joined, like [community app]
 
 Brake: if one run would auto-archive more than 50 emails, stop and ask once before archiving any of them.
 
@@ -36,6 +37,10 @@ Brake: if one run would auto-archive more than 50 emails, stop and ask once befo
 | Newsletters on [topic] | [Topic] bot | Saves the good ones to my read-later app | Inbox bot |
 | Trip confirmations | Travel bot | Updates my itinerary | Inbox bot |
 | Mass mailings from [my advisor's firm] | Money bot | Notes anything worth knowing | Inbox bot |
+| "Payment to you is on the way" notices | Money bot | Logs the payment; tells the travel bot if my employer is the payer | Inbox bot |
+| Utility usage reports | Money bot | Looks for spikes or changes worth telling me | Inbox bot |
+| Airport ride receipts on a work trip | Travel bot | Adds them to trip expenses | Inbox bot |
+| Cold pitches to my business address | Career bot | Says if any is worth a reply | Inbox bot |
 
 Handoffs carry sender, subject, a one-line summary and a link. Never full bodies or secrets. A handoff stays open until there's proof the work is done.
 
