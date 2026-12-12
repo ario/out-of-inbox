@@ -21,6 +21,8 @@ This is a made-up example of the rules file the inbox bot keeps. Replace every p
 - Everyday store receipts (once I approve that rule)
 - Everything from [a service I cancelled] that has no unsubscribe link
 - Notifications from online communities I've joined, like [community app]
+- Reminders for events already on my calendar (a changed event still gets a card)
+- Mail from senders who keep mailing after I unsubscribed
 
 Brake: if one run would auto-archive more than 50 emails, stop and ask once before archiving any of them.
 
@@ -28,6 +30,8 @@ Brake: if one run would auto-archive more than 50 emails, stop and ask once befo
 - Bills and statements: log the amount and due date, remind me before it's due. Never pay.
 - Schedule changes for trips: flag them for me.
 - Anything that asks me to sign, pay, register or reply.
+- Scanned postal mail emails: tell me what real mail is coming, then archive. If every piece is junk, just archive.
+- Receipts and order confirmations: say which bot bought it, from the shared purchase list. If no bot logged it, say it's a guess that I bought it.
 
 ## Handoffs
 | Kind of mail | Goes to | What the specialist does | Reports back to |
@@ -41,6 +45,8 @@ Brake: if one run would auto-archive more than 50 emails, stop and ask once befo
 | Utility usage reports | Money bot | Looks for spikes or changes worth telling me | Inbox bot |
 | Airport ride receipts on a work trip | Travel bot | Adds them to trip expenses | Inbox bot |
 | Cold pitches to my business address | Career bot | Says if any is worth a reply | Inbox bot |
+| Progress reports from [tutoring or class] | School bot | Notes what was learned; the same sender's marketing is archived | Inbox bot |
+| Tax mail I star | Money bot | Says how it affects my household | Inbox bot |
 
 Handoffs carry sender, subject, a one-line summary and a link. Never full bodies or secrets. A handoff stays open until there's proof the work is done.
 
