@@ -16,7 +16,9 @@ This is a made-up example of the rules file the inbox bot keeps. Replace every p
 
 ## Auto-archive (routine mail only)
 - Promos and sale newsletters from [shop A], [shop B]
-- Delivery updates once the package is marked delivered
+- Shipped and delivered notices (order problems, refunds and returns still follow the money rules)
+- Invoices for $0.00
+- Sign-in notices from my kids' parental-control app (one line in the digest)
 - Daily calendar-agenda emails (once I approve that rule)
 - Everyday store receipts (once I approve that rule)
 - Everything from [a service I cancelled] that has no unsubscribe link
@@ -24,7 +26,7 @@ This is a made-up example of the rules file the inbox bot keeps. Replace every p
 - Reminders for events already on my calendar (a changed event still gets a card)
 - Mail from senders who keep mailing after I unsubscribed
 
-Brake: if one run would auto-archive more than 50 emails, stop and ask once before archiving any of them.
+No count limit. Each email gets its rule action first (handoff, flag, card), then it's archived.
 
 ## Flag only (show me, don't act)
 - Bills and statements: log the amount and due date, remind me before it's due. Never pay.
@@ -32,6 +34,13 @@ Brake: if one run would auto-archive more than 50 emails, stop and ask once befo
 - Anything that asks me to sign, pay, register or reply.
 - Scanned postal mail emails: tell me what real mail is coming, then archive. If every piece is junk, just archive.
 - Receipts and order confirmations: say which bot bought it, from the shared purchase list. If no bot logged it, say it's a guess that I bought it.
+- Store "was this you?" checks: confirm only if the order is on the shared purchase list, through the store's own site. Otherwise show me.
+- Payments coming in: say what the bank shows, not the sender's estimate.
+
+## Stars
+- A starred email that fits a rule: do the rule, unstar, archive. One digest line.
+- A starred email that fits no rule: the first option on the card is a new rule. Why: a star means I'm tired of deciding that kind.
+- Starred zero: starred mail outside the inbox gets handled and unstarred too.
 
 ## Handoffs
 | Kind of mail | Goes to | What the specialist does | Reports back to |
@@ -47,6 +56,10 @@ Brake: if one run would auto-archive more than 50 emails, stop and ask once befo
 | Cold pitches to my business address | Career bot | Says if any is worth a reply | Inbox bot |
 | Progress reports from [tutoring or class] | School bot | Notes what was learned; the same sender's marketing is archived | Inbox bot |
 | Tax mail I star | Money bot | Says how it affects my household | Inbox bot |
+| Bills on autopay | Money bot | Logs it; card only if over [my limit] or autopay is off | Inbox bot |
+| Credit-report change alerts | Money bot | Short summary and anything I should do | Inbox bot |
+| Mail about something that already has a task | Task app | Email link added to that task | Inbox bot |
+| Announcements from [companies I follow] | Inbox bot digest | Real news pulled into a short digest section | Me, in the digest |
 
 Handoffs carry sender, subject, a one-line summary and a link. Never full bodies or secrets. A handoff stays open until there's proof the work is done.
 
