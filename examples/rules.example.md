@@ -49,6 +49,8 @@ No count limit. Each email gets its rule action first (handoff, flag, card), the
 | Notes from [activity or group] | [Specialist] bot | Pulls out dates and things to bring | Inbox bot |
 | Newsletters on [topic] | [Topic] bot | Saves the good ones to my read-later app | Inbox bot |
 | Trip confirmations | Travel bot | Updates my itinerary | Inbox bot |
+| Event ticket confirmations | Calendar bot (or put it on my calendar yourself) | Adds the event with date, time, venue, seats and the email link | Inbox bot |
+| Failed subscription payments | Money bot | Logs it, never pays it (if I want the service gone, cancel it instead) | Inbox bot |
 | Mass mailings from [my advisor's firm] | Money bot | Notes anything worth knowing | Inbox bot |
 | "Payment to you is on the way" notices | Money bot | Logs the payment; tells the travel bot if my employer is the payer | Inbox bot |
 | Utility usage reports | Money bot | Looks for spikes or changes worth telling me | Inbox bot |
