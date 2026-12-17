@@ -25,6 +25,10 @@ This is a made-up example of the rules file the inbox bot keeps. Replace every p
 - Notifications from online communities I've joined, like [community app]
 - Reminders for events already on my calendar (a changed event still gets a card)
 - Mail from senders who keep mailing after I unsubscribed
+- Cold loan and financing offers from senders I don't know (one line in the digest)
+- Investment offers that look like a scam (a "possible scam" line in the digest)
+- Upgrade and add-on offers for events I already have tickets to
+- Reminders for regular sessions like [tutoring], once I've checked they're on my calendar
 
 No count limit. Each email gets its rule action first (handoff, flag, card), then it's archived.
 
@@ -60,6 +64,10 @@ No count limit. Each email gets its rule action first (handoff, flag, card), the
 | Tax mail I star | Money bot | Says how it affects my household | Inbox bot |
 | Bills on autopay | Money bot | Logs it; card only if over [my limit] or autopay is off | Inbox bot |
 | Credit-report change alerts | Money bot | Short summary and anything I should do | Inbox bot |
+| Job alerts from any job board | Career bot | Scores fit, surfaces only strong matches | Inbox bot |
+| Enrollment reminders for my kids' activities | School bot | Tracks the deadline, asks me before signing up | Inbox bot |
+| New AI model announcements | Tools bot | Says whether it fits my projects and tools | Inbox bot |
+| Overdue library books | Task app | Task with the book, library, due date, next step and email link | Inbox bot |
 | Mail about something that already has a task | Task app | Email link added to that task | Inbox bot |
 | Announcements from [companies I follow] | Inbox bot digest | Real news pulled into a short digest section | Me, in the digest |
 
