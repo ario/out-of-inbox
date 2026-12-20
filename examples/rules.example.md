@@ -11,7 +11,7 @@ This is a made-up example of the rules file the inbox bot keeps. Replace every p
 - Security and sign-in alerts, password resets, 2FA codes
 - Mail from real people I know, like [person A] and [person B]
 - Anything I starred
-- Texts and voicemails from real people (if my phone service emails them to me)
+- Texts and voicemails with a useful transcript from real people (if my phone service emails them to me)
 - Personal notes from [my advisor], even though their firm's mass mailings are routine
 
 ## Auto-archive (routine mail only)
@@ -32,6 +32,7 @@ This is a made-up example of the rules file the inbox bot keeps. Replace every p
 - General newsletters from government agencies (anything about my actual account or benefits still gets a card)
 - Forum reply notifications (no digest line)
 - Social notifications from newsletter platforms, like new followers or "someone joined" (one line in the digest; live-video notices from the same platform still go to the events bot)
+- Voicemails whose transcript has no useful text, missing or empty (look the number up on the web first, and include what the lookup found in one digest line)
 
 No count limit. Each email gets its rule action first (handoff, flag, card), then it's archived.
 
@@ -45,6 +46,7 @@ No count limit. Each email gets its rule action first (handoff, flag, card), the
 - Payments coming in: say what the bank shows, not the sender's estimate.
 - Security, app-permission or account notices: investigate first (read the full email, check past mail and connected tools to see why it fired and whether I still use it), then show me what you found and a clear recommendation.
 - "Final email unless you confirm" check-ins: show me one card so I can keep or drop the list, then archive.
+- Missed calls and voicemails from unknown numbers: always look the number up on the web before judging spam, and include who it might be plus any spam reports.
 
 ## Stars
 - A starred email that fits a rule: do the rule, unstar, archive. One digest line.
@@ -73,6 +75,8 @@ No count limit. Each email gets its rule action first (handoff, flag, card), the
 | Enrollment reminders for my kids' activities | School bot | Tracks the deadline, asks me before signing up | Inbox bot |
 | New AI model announcements | Tools bot | Says whether it fits my projects and tools | Inbox bot |
 | Live workshops, webinars and live-video notices from newsletters | Events bot | Says which are worth it, registers only after my yes | Inbox bot |
+| Saved written posts, articles and charts (even with a short attached clip) | Link bot | Saves to my read-later app; original save left intact | Inbox bot |
+| Saved recorded talks, sessions and standalone video clips | Events bot | Adds to my watch list; original save left intact | Inbox bot |
 | Overdue library books | Task app | Task with the book, library, due date, next step and email link | Inbox bot |
 | Mail about something that already has a task | Task app | Email link added to that task | Inbox bot |
 | Announcements from [companies I follow] | Inbox bot digest | Real news pulled into a short digest section | Me, in the digest |
