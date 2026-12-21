@@ -8,7 +8,7 @@ This is a made-up example of the rules file the inbox bot keeps. Replace every p
 
 ## Protected mail (never auto-archived, by any rule)
 - Banks and anything about money leaving my accounts
-- Security and sign-in alerts, password resets, 2FA codes
+- Security and sign-in alerts, password resets, unread or unexpected 2FA codes
 - Mail from real people I know, like [person A] and [person B]
 - Anything I starred
 - Texts and voicemails with a useful transcript from real people (if my phone service emails them to me)
@@ -33,6 +33,7 @@ This is a made-up example of the rules file the inbox bot keeps. Replace every p
 - Forum reply notifications (no digest line)
 - Social notifications from newsletter platforms, like new followers or "someone joined" (one line in the digest; live-video notices from the same platform still go to the events bot)
 - Voicemails whose transcript has no useful text, missing or empty (look the number up on the web first, and include what the lookup found in one digest line)
+- Security-code or 2FA texts forwarded from my phone service, if already read (one line in the digest, never quote the code; unread or unexpected codes still get a card)
 
 No count limit. Each email gets its rule action first (handoff, flag, card), then it's archived.
 
