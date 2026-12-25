@@ -34,6 +34,10 @@ This is a made-up example of the rules file the inbox bot keeps. Replace every p
 - Social notifications from newsletter platforms, like new followers or "someone joined" (one line in the digest; live-video notices from the same platform still go to the events bot)
 - Voicemails whose transcript has no useful text, missing or empty (look the number up on the web first, and include what the lookup found in one digest line)
 - Security-code or 2FA texts forwarded from my phone service, if already read (one line in the digest, never quote the code; unread or unexpected codes still get a card)
+- Login and new-device alerts that match a bot sign-in around the same time on a fitting device (one line in the digest; unfamiliar logins still get a card)
+- Calendar "Appointment booked" confirmations, once I've checked the meeting is already on my calendar (unstar and archive, one line in the digest)
+- Device-finder "a sound was played" pings from my own devices (one line in the digest; Lost Mode, erase, or unfamiliar-device alerts still get a card)
+- Routine vendor TLS, certificate, or cryptography announcements (one line in the digest unless they cite a breaking deadline or an affected API key)
 
 No count limit. Each email gets its rule action first (handoff, flag, card), then it's archived.
 
@@ -48,6 +52,7 @@ No count limit. Each email gets its rule action first (handoff, flag, card), the
 - Security, app-permission or account notices: investigate first (read the full email, check past mail and connected tools to see why it fired and whether I still use it), then show me what you found and a clear recommendation.
 - "Final email unless you confirm" check-ins: show me one card so I can keep or drop the list, then archive.
 - Missed calls and voicemails from unknown numbers: always look the number up on the web before judging spam, and include who it might be plus any spam reports.
+- Task deadlines (if watching my task list): check the source of truth before a deadline to flag high-stakes cutoffs early; never batch-clear overdue deadlines — check the source of truth and show me each one on a card.
 
 ## Stars
 - A starred email that fits a rule: do the rule, unstar, archive. One digest line.
@@ -71,6 +76,9 @@ No count limit. Each email gets its rule action first (handoff, flag, card), the
 | Progress reports from [tutoring or class] | School bot | Notes what was learned; the same sender's marketing is archived | Inbox bot |
 | Tax mail I star | Money bot | Says how it affects my household | Inbox bot |
 | Bills on autopay | Money bot | Logs it; card only if over [my limit] or autopay is off | Inbox bot |
+| Card payment-received confirmations | Money bot | Logs amount, date received, account ending and email link | Inbox bot |
+| Business-expense receipts | Money bot | Applies the year's tax label (e.g. `tax 2026`), logs structured receipt fields | Inbox bot |
+| Agreed meeting reschedules (already replied) | Calendar bot | Moves the event to the agreed time, flags conflicts, unstars and archives | Inbox bot |
 | Credit-report change alerts | Money bot | Short summary and anything I should do | Inbox bot |
 | Job alerts from any job board | Career bot | Scores fit, surfaces only strong matches | Inbox bot |
 | Enrollment reminders for my kids' activities | School bot | Tracks the deadline, asks me before signing up | Inbox bot |
@@ -80,6 +88,8 @@ No count limit. Each email gets its rule action first (handoff, flag, card), the
 | Saved recorded talks, sessions and standalone video clips | Events bot | Adds to my watch list; original save left intact | Inbox bot |
 | Overdue library books | Task app | Task with the book, library, due date, next step and email link | Inbox bot |
 | Mail about something that already has a task | Task app | Email link added to that task | Inbox bot |
+| Out-of-office replies to my outreach | Task app | Waiting-on task for the sender's return date (with covering contact and email link), unstars and archives | Inbox bot |
+| Warm "stay in touch" closing replies from hiring contacts | Career bot | Logs the relationship for later, unstars and archives | Inbox bot |
 | Announcements from [companies I follow] | Inbox bot digest | Real news pulled into a short digest section | Me, in the digest |
 
 Handoffs carry sender, subject, a one-line summary and a link. Never full bodies or secrets. A handoff stays open until there's proof the work is done.
