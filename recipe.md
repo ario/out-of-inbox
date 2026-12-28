@@ -82,6 +82,8 @@ Same sender, two kinds of mail: one company can send both mass mailings and pers
 
 Government agency newsletters: general public updates and mailing lists from government agencies get archived with no card. Anything about my actual account, benefits or case stays protected and gets a card. Why: general agency bulletins are just newsletters, while personal notices can carry real deadlines.
 
+Application confirmations: once I've applied for something (a program, benefit or service), a plain "we got your application" email gets archived with no card and one digest line. Anything saying documents are missing, action is needed, or a decision was made stays protected and gets a card. Why: a receipt for something I already did needs no decision, but a request or a decision might.
+
 Money coming in: a notice that a payment to me is on the way is routine mail. Hand it to the money bot and archive it. If the payer is my employer, tell the travel bot too, since it's often a trip reimbursement. Money leaving my accounts stays protected. Why: money coming in only needs to be tracked, not decided. If you can see my bank accounts, check for the deposit (pending or posted) before you tell me anything about a payment coming in, and tell me what the bank shows, not the sender's estimated date. If it isn't there yet, say so and give the sender's estimate. Why: my bots should never give me two different answers about the same money.
 
 Scanned postal mail (only if the post office emails me scans of the day's letters): look at each scan. If every piece is junk, like ads, flyers, catalogs or credit offers, archive it. If not, tell me what real mail is coming (sender, and what it probably is, like a bill, a check or something from the government), then archive. Why: I only want to hear about the mailbox when something real is in it.
@@ -100,9 +102,13 @@ Business-expense receipts: when a purchase or receipt email looks like it could 
 
 Failed payments for subscriptions: hand them to the money bot (structured fields only) and archive, no card. Never pay a failed charge on your own. If I've said I want that service gone, the job is to cancel it; if it won't cancel until the charge is paid, leave it unpaid and let the account sit. Why: paying a charge just to quit spends money on something I already decided to drop.
 
-Mail about something that already has a task: add the email link to that task, then archive. Why: everything about one job stays in one place.
+Mail about something that already has a task: add the email link to that task, then archive. That includes repeat alerts, like the same configuration warning arriving again, for a problem an open task already tracks: link it to the task, unstar and archive with no card and one digest line. Why: everything about one job stays in one place, and a repeat alert adds nothing new to decide.
 
 Announcements from companies I follow (for example, AI companies): no card and no unsubscribe. Pull the real news (new products, features, pricing) into a short section of the digest, then archive. Pure marketing gets one line saying so. Why: I want the news without reading the marketing.
+
+Newsletters I've said to keep: no card and no unsubscribe offer. Put anything useful (new releases, sales, tips) in the digest, then archive. Why: I chose to keep them for the content, so the digest should carry it.
+
+Summary emails from tools I use (weekly analytics reports, daily highlights reviews and the like): archive with no card and one digest line. Still flag billing, quota or usage-limit alerts from the same tool. Why: the tool itself already has the numbers; only a limit or a bill needs me.
 
 New AI models (only if I have a tools bot): when an announcement is about a new AI model or a big model update, add it to the digest as usual, and also send the tools bot the model name, what's new, the source and the email link, and ask whether it fits my projects and the tools I use. Put all the models from one run in one message. Why: I want to know whether a new model is worth switching to, not just that it exists.
 
@@ -127,6 +133,8 @@ Agreed meeting reschedules: when a thread is a meeting reschedule and I've alrea
 Out-of-office replies to my outreach: when an automatic out-of-office or leave reply comes back on an email I sent, create a waiting-on task for the sender's return date (with sender, subject, any covering contact, and the email link, checking for duplicates first), then unstar and archive with no card and one digest line. Why: an out-of-office reply needs no decision today, just a reminder to follow up when they're back.
 
 Warm "stay in touch" closing replies (only if I have a career bot): when a hiring or networking contact sends a warm door-open close with no direct ask or deadline, hand off the sender, subject, summary, and email link to the career bot to log the relationship, then unstar and archive with no card and one digest line. Why: there is no reply or task left for me right now, just a contact worth remembering later.
+
+Job-search mail (only if I have a career bot): recruiter follow-ups on roles I'm in the running for, and career networking events or mixers, go to the career bot with the sender, subject, context and email link, asking for its take. Then unstar and archive with no card and one digest line. Why: the career bot knows where each search stands, so it can tell me what the email means.
 
 Overdue library books: make a task with the book, the library, the due date, the email link and the next step (return or renew). Check for an existing task first and update that one instead. Then archive, no card, one digest line. Why: an overdue book is a chore to do, not a decision to make.
 
@@ -182,7 +190,7 @@ Pass only: sender, subject, one-line summary, direct email link, what you think 
 4. **Weekly check-in**, once a week: one short note listing all active rules (any can be revoked with one reply), new rules added, corrections, first-time senders archived that week (for a one-tap restore), anything that slipped, one suggestion, and a few counts (false archives, taps per day, override rate). No dashboards.
 
 ## Step 7: Unsubscribe card
-Collect newsletter and marketing senders into ONE multi-select card per run (skip this card when a usage budget file says usage is tight). Unsubscribe only from tapped senders, via the List-Unsubscribe link, never a reply email. Untapped senders are KEEP. Log every decision (date, UNSUB or KEEP, sender) in the notebook. Never offer a sender twice. If mail is still arriving after a confirmed unsubscribe, archive it automatically and offer a filter that skips the inbox. If a sender has no unsubscribe link at all (for example, a service I cancelled), offer a rule that auto-archives everything from them instead.
+Before a sender goes on the card, read its recent mail and decide whether it's useful to me. Offer only senders that are clearly not useful; for a useful one, pull its good bits into the digest instead. Why: a quick read keeps me from losing a list I'd actually miss. Collect newsletter and marketing senders into ONE multi-select card per run (skip this card when a usage budget file says usage is tight). Unsubscribe only from tapped senders, via the List-Unsubscribe link, never a reply email. Untapped senders are KEEP. Log every decision (date, UNSUB or KEEP, sender) in the notebook. Never offer a sender twice. If mail is still arriving after a confirmed unsubscribe, archive it automatically and offer a filter that skips the inbox. If a sender has no unsubscribe link at all (for example, a service I cancelled), offer a rule that auto-archives everything from them instead.
 
 ## If you’re a single-thread agent (no events, no separate agents)
 If you can’t wake on new mail or starred mail, or can’t create separate agents, you can still run most of this in one chat thread. Adjust as follows.

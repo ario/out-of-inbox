@@ -38,6 +38,10 @@ This is a made-up example of the rules file the inbox bot keeps. Replace every p
 - Calendar "Appointment booked" confirmations, once I've checked the meeting is already on my calendar (unstar and archive, one line in the digest)
 - Device-finder "a sound was played" pings from my own devices (one line in the digest; Lost Mode, erase, or unfamiliar-device alerts still get a card)
 - Routine vendor TLS, certificate, or cryptography announcements (one line in the digest unless they cite a breaking deadline or an affected API key)
+- "We got your application" confirmations for things I applied for (missing documents, action needed or a decision still get a card)
+- Weekly or daily summary emails from tools I use, like analytics reports (billing, quota or usage-limit alerts still get flagged)
+- Repeat alerts for a problem an open task already tracks (link the email to that task first, one line in the digest)
+- Newsletters I've said to keep, like [newsletter A] (useful bits go in the digest first)
 
 No count limit. Each email gets its rule action first (handoff, flag, card), then it's archived.
 
@@ -90,6 +94,7 @@ No count limit. Each email gets its rule action first (handoff, flag, card), the
 | Mail about something that already has a task | Task app | Email link added to that task | Inbox bot |
 | Out-of-office replies to my outreach | Task app | Waiting-on task for the sender's return date (with covering contact and email link), unstars and archives | Inbox bot |
 | Warm "stay in touch" closing replies from hiring contacts | Career bot | Logs the relationship for later, unstars and archives | Inbox bot |
+| Recruiter follow-ups and career networking events | Career bot | Gives its take, unstars and archives | Inbox bot |
 | Announcements from [companies I follow] | Inbox bot digest | Real news pulled into a short digest section | Me, in the digest |
 
 Handoffs carry sender, subject, a one-line summary and a link. Never full bodies or secrets. A handoff stays open until there's proof the work is done.
